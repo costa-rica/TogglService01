@@ -41,13 +41,14 @@ def print_results(results: List[Dict[str, any]]) -> None:
     print("=" * 60 + "\n")
 
 
-def write_to_csv(results: List[Dict[str, any]], output_path: str) -> None:
+def write_to_csv(results: List[Dict[str, any]], output_path: str, datetime_collected: str) -> None:
     """
     Write time entry results to a CSV file.
 
     Args:
         results: List of dictionaries with project_name and total_hours
         output_path: Directory path where CSV should be written
+        datetime_collected: Timestamp when the data was collected
 
     Raises:
         Exception: If writing to CSV fails
@@ -59,14 +60,15 @@ def write_to_csv(results: List[Dict[str, any]], output_path: str) -> None:
 
     try:
         with open(csv_file_path, 'w', newline='', encoding='utf-8') as csvfile:
-            fieldnames = ['project_name', 'total_hours']
+            fieldnames = ['project_name', 'total_hours', 'datetime_collected']
             writer = csv.DictWriter(csvfile, fieldnames=fieldnames)
 
             writer.writeheader()
             for result in results:
                 writer.writerow({
                     'project_name': result['project_name'],
-                    'total_hours': result['total_hours']
+                    'total_hours': result['total_hours'],
+                    'datetime_collected': datetime_collected
                 })
 
         print(f"Results written to: {csv_file_path}")

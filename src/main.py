@@ -5,6 +5,7 @@ Fetches projects and time entries from Toggl API, processes them, and outputs re
 
 import os
 import sys
+from datetime import datetime
 from dotenv import load_dotenv
 
 from toggl_client import TogglClient
@@ -44,6 +45,10 @@ def main():
         workspace_id = client.get_workspace_id()
         print(f"Using workspace ID: {workspace_id}")
 
+        # Capture current time for reporting
+        current_time = datetime.now().strftime('%Y-%m-%d %H:%M:%S')
+        print(f"Current time: {current_time}")
+
         # Step 2: Collect project names
         print("\nStep 1: Collecting project names...")
         projects = client.get_projects(workspace_id)
@@ -67,7 +72,7 @@ def main():
 
         # Step 6: Write to CSV
         print("Step 5: Writing results to CSV...")
-        write_to_csv(results, output_path)
+        write_to_csv(results, output_path, current_time)
 
         print("\n✓ Process completed successfully!\n")
 
